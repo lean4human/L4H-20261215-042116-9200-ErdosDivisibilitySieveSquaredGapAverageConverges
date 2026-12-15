@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042116-9200-ErdosDivisibilitySieveSquaredGapAverageConverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1",
+      "source": {
+        "revision": "b2408d2650d3cf0b07df87ca144202af31f855ab",
+        "path": "README.md",
+        "sha256": "836bbeea21af5aef40394fc13aaaac2a3cec0b66d78e5a93eeeea6cfffc86d05",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), item 28, printed p. 237, formula (I.28.3).",
+        "prior_credit": "Paul Erdős posed the general question and reports proving the squarefree special case in formula (I.28.2) of the same article. The fixed Lean proof establishes the full convergence statement under the equivalent thinness condition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a_1<a_2<\\cdots$ be an infinite sequence of positive integers with $a_k/k^2\\to+\\infty$ as $k\\to\\infty$. Suppose the positive integers divisible by none of the $a_k$ form an infinite set, and list all of them in increasing order as $b_1<b_2<\\cdots$. Does the limit\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\nexist as a finite real number?",
+          "title": "Erdős Problem 489 on squared gaps between consecutive integers that survive a divisibility sieve",
+          "value": "Formalizing the question specifies how the growth of the moduli constrains the second moment of gaps in the entire infinite sequence that survives the divisibility sieve."
+        },
+        "zh": {
+          "statement": "设 $a_1<a_2<\\cdots$ 是无穷严格递增的正整数列，且当 $k\\to\\infty$ 时有 $a_k/k^2\\to+\\infty$。假设不被任何 $a_k$ 整除的正整数有无穷多个，将它们全部按递增顺序列为 $b_1<b_2<\\cdots$。问极限\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\n是否存在且为有限实数？",
+          "title": "Erdős 第 489 题：不被给定模数整除的整数相邻间距的平方和",
+          "value": "形式化明确了模数的增长条件如何约束筛后整个无穷序列的相邻间距二阶矩。"
+        }
+      }
+    }
+  }
 }
