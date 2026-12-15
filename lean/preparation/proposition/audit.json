@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的 a(0) 对应原刊的 a₁。正性排除模数 0。若首项为 1，筛后值域假设排除此情形。",
+      "clause": "moduli",
+      "conclusion": "每一列满足增长条件且留下无穷多个正整数的模数都进入同一个归一化平方间距的收敛结论。",
+      "definitions": "StrictMono a 表示后项严格大于前项。定义域是全部自然数下标，因此 a 给出无穷个互异模数。",
+      "dependencies": "采用 A=Set.range a 对接 Blair 的定理。序列严格递增确保 A 无穷，逐项正性确保计数使用区间 [1,x]。",
+      "hypotheses": "原刊用严格递增的整数列描述模数。在正整数筛的语境下，冻结稿把模数的正性明写为对每个 k 的条件。",
+      "nonvacuity": "取 a(k)=2^(k+1) 可得严格递增的正整数列，同时留下全部正奇数，故这些条件可以同时满足。",
+      "quantifiers": "对所有自然数到自然数的模数列及候选筛后列量化。每个模数下标都受正性条件约束。",
+      "scope_and_credit": "这条对应来自 Erdős 1961 年式（I.28.3）前的量词。Blair 的固定定理另行覆盖有限 A。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A(t)=0 的初始区间直接给零计数。正截点与正的一基下标保证取平方根和倒数时分母为正。",
+      "clause": "thinness",
+      "conclusion": "从 A(t)/√t≤A(t)/√a_{A(t)} 得计数小 o。反向取 t=a_j 得 j/√a_j→0，等价于 a_j/j²→+∞。",
+      "definitions": "按原刊从一计数，令 A(t) 为区间 [1,t] 内模数数目。Lean 从零计数，所以分母为 (k+1)²。",
+      "dependencies": "Blair 在 Erdos489.lean 第 20–21 行用 Finset.Icc 1 x 的基数为 o(√x)。固定 Formal Conjectures 命题使用相同计数。",
+      "hypotheses": "a 严格递增、逐项为正且无穷。于是 A(t) 趋于无穷，有 A(a_j)=j，且 t≥a_{A(t)} 在 A(t)>0 时成立。",
+      "nonvacuity": "指数增长的 a(k)=2^(k+1) 满足比值发散，且模数计数至多按对数增长，两个形式均可取到。",
+      "quantifiers": "任取实阈值，模数比值最终超过该阈值。Filter.atTop 量化的是全部充分大的自然数下标。",
+      "scope_and_credit": "增长条件取自原刊式（I.28.3）前。Bloom 索引给出等价计数形式，完整肯定解答归功 Blair。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限集或空集无法成为严格递增的 ℕ 序列的值域。对无穷集合，每个截点下只有有限个元素。",
+      "clause": "infinite-enumeration",
+      "conclusion": "对每个满足截点条件的下标，后继 b(i+1) 都存在，并与 b(i) 构成筛后集合的一对相邻元素。",
+      "definitions": "严格递增使 b 单射，故它的值域无穷。任意无穷自然数子集可逐次取最小剩余元素得到唯一递增全枚举。",
+      "dependencies": "Blair 的假设是 (sievedSet A).Infinite。fixed-ProblemDefinitions.lean 的 Nat.nth 给出该无穷集的递增枚举。",
+      "hypotheses": "原刊把筛后数写成 b₁<b₂<⋯。冻结稿把这一写法预设的无穷性和完整枚举明确列为假设。",
+      "nonvacuity": "以 2 的正整数次幂为模数时，唯一的递增全枚举为 b(i)=2i+1，满足两个 Lean 假设。",
+      "quantifiers": "b 的下标遍及 ℕ。给定筛后的无穷集合，任一满足严格递增和值域相等的 b 都得到同一个枚举。",
+      "scope_and_credit": "这一条件来自 Erdős 的无限枚举记号。它没有引入有限筛后集的额外结论，也没有要求正密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 被正性条件排除。只要某个模数整除 m，m 就被排除，即使其他所有模数均不整除它。",
+      "clause": "sieve-membership",
+      "conclusion": "平方项使用全部筛后正整数形成的相邻间距，因此不能通过删去筛后元素改变收敛目标。",
+      "definitions": "整除方向是 a(k) ∣ m，取否定后要求 m 既为正又不被任一个模数整除。A 为 a 的值域时，与集合谓词一致。",
+      "dependencies": "Blair 的 sievedSet 在 fixed-ProblemDefinitions.lean 第 8–10 行写作 0<n 且对每个 a∈A 有 ¬a∣n。",
+      "hypotheses": "a 在全部自然数下标上给出模数。b 的值域必须等于上述集合，所以没有跳过任何合格正整数。",
+      "nonvacuity": "当 a(k)=2^(k+1) 时，偶数被首个模数筛去，每个正奇数在指数为正的所有这些模数下均保留。",
+      "quantifiers": "对每个自然数 m，成员条件检查全部模数下标 k。值域等式同时给出每个筛后整数的出现与出现项的合法性。",
+      "scope_and_credit": "该谓词对应原刊所说没有一个筛后整数是任一给定模数的倍数。Bloom 的集合式独立重述同一关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 b(i)=n 时该项排除。当 b(i)<n≤b(i+1) 时计入整个间距。当 n≤b(0) 时和为空。",
+      "clause": "strict-cutoff",
+      "conclusion": "Blair 的 Nat.count 计算严格小于 n 的筛后元素数目。严格递增的 Nat.nth 使这些元素的下标恰为对应前缀。",
+      "definitions": "Finset.range n 只含 i<n。由 b(0)≥1 和严格递增可归纳得 b(i)≥i+1，所以范围限制不会漏掉任何左端点。",
+      "dependencies": "原刊公式的求和标记是 bᵢ<n。固定 ProblemDefinitions 使用 Nat.count 及 Finset.range，到达同一严格边界。",
+      "hypotheses": "b 的正性来自值域等式，严格递增来自 StrictMono b。这两条确保按下标的有限范围覆盖原和式。",
+      "nonvacuity": "取正奇数为筛后列。当 n=3 时，左端点 1 的间距计入，左端点恰为 3 的下一项排除。",
+      "quantifiers": "对每个自然数截点 n，只取满足 b(i)<n 的下标 i。和式没有对右端点额外量化截点条件。",
+      "scope_and_credit": "原刊第 237 页、冻结稿和两个 Lean 表述使用相同的左端点截取。对应关系也适用于跨过截点的间距。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使较大端点位于截点处或其右，真实间距仍用 b(i+1) 减 b(i) 全长计算。",
+      "clause": "squared-gap",
+      "conclusion": "累加的是各个相邻间距的平方，所得分子随截点变化并交由实数归一化。",
+      "definitions": "b(i) 与 b(i+1) 先转为实数，相减所得的整个相邻间距再平方。",
+      "dependencies": "fixed-ProblemDefinitions.lean 第 17 行的减法、转换和平方与冻结目标一致。Lean 的一基到零基转换保留相邻关系。",
+      "hypotheses": "严格递增与全值域条件保证这两项是实际筛后集合中的相邻元素，且差为正。",
+      "nonvacuity": "对正奇数列，实际相邻间距为 2，所取的每项均为 4，可直接验证平方作用于整个差。",
+      "quantifiers": "对每一个满足严格截点的下标 i 加入一个平方项，后继固定为 i+1。",
+      "scope_and_credit": "原刊（I.28.3）的平方指数清楚标在差的右括号之后。原刊（I.28.2）的平方自由特例使用同样的量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 Lean 中 n=0 时平方和为空，实数除法有定义。这个有限前缀对 Filter.atTop 的收敛无影响。",
+      "clause": "normalization",
+      "conclusion": "收敛对象是按截点归一化的整个平方和。对应 Blair 的 gapSumSq A x / (x : ℝ)。",
+      "definitions": "分子为严格截点下的平方间距和。除数是实数化后的截点 n，对应原刊乘上的 1/n。",
+      "dependencies": "冻结稿的 1/n 因子经 KaTeX 实际渲染。固定 Blair 声明第 24 行和冻结 Lean 均在和式外除以截点。",
+      "hypotheses": "原刊的截点取正整数。Lean 写在全部 ℕ 上，极限只涉及充分大的正截点。",
+      "nonvacuity": "正奇数给出 4⌊n/2⌋/n，故该归一化能产生非零有限极限 2。",
+      "quantifiers": "给定合格的 a 和 b，对任意自然数截点计算一个实数，再令截点沿自然数趋于无穷。",
+      "scope_and_credit": "原刊的分母与 Lean 表述均取截点。题名所称平方间距在完整题面中按这个截点归一化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "目标空间为 ℝ，排除无穷作为极限值。只给出上界或某个收敛子列均不足以推出此结论。",
+      "clause": "finite-real-limit",
+      "conclusion": "该命题表达原问题的肯定陈述，即归一化平方间距和存在有限实极限。后续 Blair 证明的方向与此一致。",
+      "definitions": "Filter.Tendsto 从自然数的 atTop 到实数 L 的邻域，表示所给实数序列收敛到 L。",
+      "dependencies": "固定结论 Erdos489.erdos489_statement 分别调用无穷和有限模数证明。此题通过无穷模数分支和精确的和式对应获得结论。",
+      "hypotheses": "结论放在正性、两列严格递增、薄度和完整筛后值域之后，正好覆盖原刊问题的适用条件。",
+      "nonvacuity": "具体选择 2 的正整数次幂为模数，所得筛后奇数列给出一个有限实数见证 L=2。",
+      "quantifiers": "对每一个满足前提的模数列与递增枚举，存在一个实数 L。L 可以依赖所选模数。",
+      "scope_and_credit": "Erdős 原刊以问句结尾并仅报告平方自由特例，保留 open-question。Blair 固定引用标 prior-solution，Formal Conjectures 仅作形式化线索。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "300a14b0cd3d9212e7558218f40a1dd3bd7c68cc7cc6f1beac10b18df4e738b9",
+  "repository": "lean4human/L4H-20261215-042116-9200-ErdosDivisibilitySieveSquaredGapAverageConverges",
+  "reviewer_operation": "site-review-Bc5rK4-uZ28LiQqRrFE-BsK1sumv7ADdzh8glLdUHz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已查阅 Er61 扫描件印刷页 236–237。原刊（I.28.2）为 Erdős 报告已证的平方自由特例，（I.28.3）问完整的一般有限实极限，题仓的 open-question 及研究论文学科登记与其相符。Bloom #489 及固定 Formal Conjectures 489.lean 重述计数形式，后者的声明含证明占位，仅提供表述及引文线索。固定 Blair 提交 4f915a323443bfb1709a6805a013812016dca88a 中的 Erdos489.erdos489_statement 给出肯定解答，依照 A=range a、计数薄度等价、Nat.nth 递增唯一性和严格截点和式逐项覆盖目标。两个补件均与固定公开文件逐字节一致，fixed-Blair.lean 的 SHA-256 为 25cace320d13fb97c2b8e912087123a3a606cb7d7dc4b78c571450ad93ec8180，fixed-ProblemDefinitions.lean 的 SHA-256 为 24867dcbf324b5af5769cb5cde865467a069113712d5381f5a27a12da5256511。核对该定理的两个分支及其固定 F061 导入链。中英题面和假设的 16 处公式均以指定 KaTeX 0.19.1 实际通过严格渲染。来源及解答定位见以下固定引文。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=17 https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-489/F061/Erdos489.lean#L18-L29",
+  "source_digest": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827",
+  "target_id": "proposition"
+}
