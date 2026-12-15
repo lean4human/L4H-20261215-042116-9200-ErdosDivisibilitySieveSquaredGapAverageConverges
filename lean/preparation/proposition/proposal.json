@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1<a_2<\\cdots$ be an infinite sequence of positive integers",
+      "id": "moduli",
+      "lean_fragment": "∀ (a b : ℕ → ℕ),\n  StrictMono a →\n  (∀ k : ℕ, 0 < a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a_k/k^2\\to+\\infty$ as $k\\to\\infty$.",
+      "id": "thinness",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (a k : ℝ) / ((k : ℝ) + 1) ^ 2)\n    Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form an infinite set, and list all of them in increasing order as $b_1<b_2<\\cdots$.",
+      "id": "infinite-enumeration",
+      "lean_fragment": "StrictMono b →\n  Set.range b = {m : ℕ | 0 < m ∧ ∀ k : ℕ, ¬ (a k ∣ m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the positive integers divisible by none of the $a_k$ form an infinite set",
+      "id": "sieve-membership",
+      "lean_fragment": "Set.range b = {m : ℕ | 0 < m ∧ ∀ k : ℕ, ¬ (a k ∣ m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strict cutoff $b_i<n$ applies to the lower endpoint of each consecutive gap.",
+      "id": "strict-cutoff",
+      "lean_fragment": "(Finset.range n).filter (fun i => b i < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$",
+      "id": "squared-gap",
+      "lean_fragment": "((b (i + 1) : ℝ) - (b i : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$",
+      "id": "normalization",
+      "lean_fragment": "Finset.sum ((Finset.range n).filter (fun i => b i < n))\n          (fun i => ((b (i + 1) : ℝ) - (b i : ℝ)) ^ 2) / (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the limit\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\nexist as a finite real number?",
+      "id": "finite-real-limit",
+      "lean_fragment": "∃ L : ℝ,\n    Filter.Tendsto\n      (fun n : ℕ =>\n        Finset.sum ((Finset.range n).filter (fun i => b i < n))\n          (fun i => ((b (i + 1) : ℝ) - (b i : ℝ)) ^ 2) / (n : ℝ))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd112fe805e27a17e9c1655f21df3e09856bb5f2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition makes the infinite enumeration, the strict cutoff on the smaller endpoint, and convergence to a finite real limit explicit.",
+      "credit": "Paul Erdős posed the general question in 1961 and reported proving the squarefree case. William J. Blair supplies the later Lean proof of the general convergence statement.",
+      "motivation": "Erdős asks whether a sufficiently thin sequence of forbidden divisors forces the average squared length of consecutive gaps in the surviving integers to converge. Squaring makes the question sensitive to long gaps.",
+      "statement": "Let $a_1<a_2<\\cdots$ be an infinite sequence of positive integers with $a_k/k^2\\to+\\infty$ as $k\\to\\infty$. Suppose the positive integers divisible by none of the $a_k$ form an infinite set, and list all of them in increasing order as $b_1<b_2<\\cdots$. Does the limit\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\nexist as a finite real number?",
+      "title": "Erdős Problem 489 on squared gaps between consecutive integers that survive a divisibility sieve"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确写出对筛后集合的无穷枚举、对间距左端点的严格截断，以及收敛到某个有限实数的要求。",
+      "credit": "Paul Erdős 于 1961 年提出一般问题，并报告已证明平方自由整数的特例。William J. Blair 后来给出了完整收敛结论的 Lean 证明。",
+      "motivation": "Erdős 问，排除能被一列足够稀疏的模数整除的正整数后，剩余数列的相邻间距平方按截点归一化是否收敛。平方使长间距对平均值的影响更大。",
+      "statement": "设 $a_1<a_2<\\cdots$ 是无穷严格递增的正整数列，且当 $k\\to\\infty$ 时有 $a_k/k^2\\to+\\infty$。假设不被任何 $a_k$ 整除的正整数有无穷多个，将它们全部按递增顺序列为 $b_1<b_2<\\cdots$。问极限\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\n是否存在且为有限实数？",
+      "title": "Erdős 第 489 题：不被给定模数整除的整数相邻间距的平方和"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-042116-9200-ErdosDivisibilitySieveSquaredGapAverageConverges",
+  "review_scope": {
+    "boundary_cases": "n=0 的 Lean 值处在 atTop 的有限前缀。b(i)=n 时排除该项，b(i)<n 且 b(i+1)≥n 时计入整个间距。含模数 1 会使筛后集合为空，因此无法满足 b 的值域假设。",
+    "correspondence": {
+      "conclusion": "存在一个实数 L，使按较小端点 b(i)<n 取和的相邻间距平方总和，除以自然数截点 n 后，在 n 趋于无穷时收敛到 L。",
+      "correspondence": "Lean 的下标 k 对应原刊的 k+1。b 严格递增且为正，故 b(i)≥i+1，从而 Finset.range n 涵盖所有 b(i)<n 的下标。Blair 的 Nat.count 同样计数严格小于截点的筛后整数。",
+      "definitions": "a 枚举正整数模数。b 按严格递增顺序枚举全部不被任何 a(k) 整除的正整数。间距是在实数中相减后平方。",
+      "hypotheses": "全称量化 a 和 b。模数严格递增且为正，a(k)/(k+1)² 趋于正无穷。b 严格递增，且其值域等于正整数筛后的全集。",
+      "reviewer": "site-review-Bc5rK4-uZ28LiQqRrFE-BsK1sumv7ADdzh8glLdUHz8",
+      "scope": "审核覆盖第 28 题式（I.28.3）的完整一般问题。式（I.28.2）记录 Erdős 报告已证的平方自由特例。后续肯定解答引用 William J. Blair 的固定声明 Erdos489.erdos489_statement。",
+      "source_statement": "Paul Erdős，《Some unsolved problems》（1961），第 28 题，印刷页 237、PDF 第 17 页，式（I.28.3）及紧随公式的存在性与有限性问题。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=17"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。已有解答通过固定 F061.ProblemDefinitions 中的 sievedSet 和 gapSumSq 对接。Erdos489.erdos489_statement 的无穷模数分支由 OriginalBridge 提供，有限模数分支由 FiniteForbiddenConvergence 提供。本次执行来源、数学对应和源码审读。",
+    "domains": "原文在正整数上作除法筛，Lean 用 ℕ→ℕ 表示两列并显式要求数值为正。下标从零开始，平方和与归一化在 ℝ 中计算。",
+    "nonvacuity": "取 a(k)=2^(k+1)，筛后恰为正奇数，b(i)=2i+1。相邻间距均为 2，归一化和为 4⌊n/2⌋/n，趋于 2。",
+    "preparer": "site-publication-dd112fe805e27a17e9c1655f21df3e09856bb5f2",
+    "reviewer": "site-review-Bc5rK4-uZ28LiQqRrFE-BsK1sumv7ADdzh8glLdUHz8",
+    "source_sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827",
+    "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some unsolved problems (1961), item 28, printed p. 237, formula (I.28.3).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the general question and reports proving the squarefree special case in formula (I.28.2) of the same article. The fixed Lean proof establishes the full convergence statement under the equivalent thinness condition.",
+    "revision": "dd112fe805e27a17e9c1655f21df3e09856bb5f2",
+    "sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827"
+  },
+  "source_digest": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827",
+  "sources": {
+    "README.md": {
+      "sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (a b : ℕ → ℕ),\n  StrictMono a →\n  (∀ k : ℕ, 0 < a k) →\n  Filter.Tendsto (fun k : ℕ => (a k : ℝ) / ((k : ℝ) + 1) ^ 2)\n    Filter.atTop Filter.atTop →\n  StrictMono b →\n  Set.range b = {m : ℕ | 0 < m ∧ ∀ k : ℕ, ¬ (a k ∣ m)} →\n  ∃ L : ℝ,\n    Filter.Tendsto\n      (fun n : ℕ =>\n        Finset.sum ((Finset.range n).filter (fun i => b i < n))\n          (fun i => ((b (i + 1) : ℝ) - (b i : ℝ)) ^ 2) / (n : ℝ))\n      Filter.atTop (nhds L)\n)\n",
+    "state": "preparing",
+    "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1"
+  },
+  "target_id": "proposition"
+}

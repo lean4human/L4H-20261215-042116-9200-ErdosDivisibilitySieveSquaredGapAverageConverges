@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1",
-      "source": {
-        "revision": "dd112fe805e27a17e9c1655f21df3e09856bb5f2",
-        "path": "README.md",
-        "sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some unsolved problems (1961), item 28, printed p. 237, formula (I.28.3).",
-        "prior_credit": "Paul Erdős posed the general question and reports proving the squarefree special case in formula (I.28.2) of the same article. The fixed Lean proof establishes the full convergence statement under the equivalent thinness condition."
-      },
       "reading": {
         "en": {
           "statement": "Let $a_1<a_2<\\cdots$ be an infinite sequence of positive integers with $a_k/k^2\\to+\\infty$ as $k\\to\\infty$. Suppose the positive integers divisible by none of the $a_k$ form an infinite set, and list all of them in increasing order as $b_1<b_2<\\cdots$. Does the limit\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{b_i<n}(b_{i+1}-b_i)^2$$\nexist as a finite real number?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 489 题：不被给定模数整除的整数相邻间距的平方和",
           "value": "形式化明确了模数的增长条件如何约束筛后整个无穷序列的相邻间距二阶矩。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 的 Lean 值处在 atTop 的有限前缀。b(i)=n 时排除该项，b(i)<n 且 b(i+1)≥n 时计入整个间距。含模数 1 会使筛后集合为空，因此无法满足 b 的值域假设。",
+        "correspondence": {
+          "conclusion": "存在一个实数 L，使按较小端点 b(i)<n 取和的相邻间距平方总和，除以自然数截点 n 后，在 n 趋于无穷时收敛到 L。",
+          "correspondence": "Lean 的下标 k 对应原刊的 k+1。b 严格递增且为正，故 b(i)≥i+1，从而 Finset.range n 涵盖所有 b(i)<n 的下标。Blair 的 Nat.count 同样计数严格小于截点的筛后整数。",
+          "definitions": "a 枚举正整数模数。b 按严格递增顺序枚举全部不被任何 a(k) 整除的正整数。间距是在实数中相减后平方。",
+          "hypotheses": "全称量化 a 和 b。模数严格递增且为正，a(k)/(k+1)² 趋于正无穷。b 严格递增，且其值域等于正整数筛后的全集。",
+          "reviewer": "site-review-Bc5rK4-uZ28LiQqRrFE-BsK1sumv7ADdzh8glLdUHz8",
+          "scope": "审核覆盖第 28 题式（I.28.3）的完整一般问题。式（I.28.2）记录 Erdős 报告已证的平方自由特例。后续肯定解答引用 William J. Blair 的固定声明 Erdos489.erdos489_statement。",
+          "source_statement": "Paul Erdős，《Some unsolved problems》（1961），第 28 题，印刷页 237、PDF 第 17 页，式（I.28.3）及紧随公式的存在性与有限性问题。https://users.renyi.hu/~p_erdos/1961-22.pdf#page=17"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。已有解答通过固定 F061.ProblemDefinitions 中的 sievedSet 和 gapSumSq 对接。Erdos489.erdos489_statement 的无穷模数分支由 OriginalBridge 提供，有限模数分支由 FiniteForbiddenConvergence 提供。本次执行来源、数学对应和源码审读。",
+        "domains": "原文在正整数上作除法筛，Lean 用 ℕ→ℕ 表示两列并显式要求数值为正。下标从零开始，平方和与归一化在 ℝ 中计算。",
+        "evidence": {
+          "audit_sha256": "5896ed8db88539d85eefbb6796b5fec6734e0c15af496ba63a57ff88927bb9f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "300a14b0cd3d9212e7558218f40a1dd3bd7c68cc7cc6f1beac10b18df4e738b9"
+        },
+        "nonvacuity": "取 a(k)=2^(k+1)，筛后恰为正奇数，b(i)=2i+1。相邻间距均为 2，归一化和为 4⌊n/2⌋/n，趋于 2。",
+        "preparer": "site-publication-dd112fe805e27a17e9c1655f21df3e09856bb5f2",
+        "reviewer": "site-review-Bc5rK4-uZ28LiQqRrFE-BsK1sumv7ADdzh8glLdUHz8",
+        "source_sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827",
+        "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), item 28, printed p. 237, formula (I.28.3).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the general question and reports proving the squarefree special case in formula (I.28.2) of the same article. The fixed Lean proof establishes the full convergence statement under the equivalent thinness condition.",
+        "revision": "dd112fe805e27a17e9c1655f21df3e09856bb5f2",
+        "sha256": "73b5930f5c99178dcc614f6cd3fb3704ca5399dfe1d843240c7af4efe77cf827"
+      },
+      "state": "ready",
+      "target_digest": "7f6a12e1d55f2325eaa5202a2943d23ceb63d9489fd5a5a06e9afc83a6bfc7a1"
     }
   }
 }
